@@ -1,0 +1,62 @@
+/auto-surfer-ai
+│
+├── /client (React Frontend)
+│   ├── /public
+│   ├── /src
+│   │   ├── /assets                 # Static images, icons
+│   │   ├── /components             # Reusable UI components
+│   │   │   ├── BrowserView.jsx     # The live browser visualizer
+│   │   │   ├── TerminalLog.jsx     # The scrolling log window
+│   │   │   ├── TaskInput.jsx       # The search bar
+│   │   │   └── StatusBadge.jsx     # Status indicators
+│   │   │
+│   │   ├── /hooks                  # Custom React hooks
+│   │   │   └── useSocket.js        # Hook to handle socket connection
+│   │   │
+│   │   ├── /store                  # Redux Toolkit state management
+│   │   │   ├── store.js
+│   │   │   ├── agentSlice.js       # Tracks status, logs, history
+│   │   │   └── browserSlice.js     # Tracks current URL, screenshots
+│   │   │
+│   │   ├── /services               # External services
+│   │   │   └── socket.js           # Socket.io-client instance configuration
+│   │   │
+│   │   ├── App.jsx                 # Main layout (sidebar + router)
+│   │   └── main.jsx                # Entry point
+│   │
+│   ├── package.json
+│   ├── tailwind.config.js
+│   └── vite.config.js
+│
+├── /server (Node.js Backend)
+│   ├── /config
+│   │   ├── db.js                   # MongoDB connection logic
+│   │   └── env.js                  # Environment variables (API Keys)
+│   │
+│   ├── /controllers
+│   │   └── taskController.js       # Handles API requests (start task, stop task)
+│   │
+│   ├── /models
+│   │   ├── Task.js                 # Mongoose Schema for task history
+│   │   └── Log.js                  # Mongoose Schema for persistent logs
+│   │
+│   ├── /services
+│   │   ├── /agent                  # The "Brain" logic
+│   │   │   ├── llm.service.js      # OpenAI/LangChain configuration
+│   │   │   └── planner.js          # Breaks prompts into steps
+│   │   │
+│   │   ├── /browser                # The "Hands" logic (Puppeteer)
+│   │   │   ├── browser.js          # Manages the Chromium instance
+│   │   │   ├── actions.js          # click(), type(), scroll() implementations
+│   │   │   └── scraper.js          # HTML parsing logic
+│   │   │
+│   │   └── socket.service.js       # Real-time event emitter
+│   │
+│   ├── /routes
+│   │   └── api.routes.js           # Express routes
+│   │
+│   ├── server.js                   # Entry point (Express + Socket.io setup)
+│   ├── package.json
+│   └── .env                        # OPENAI_API_KEY, MONGO_URI
+│
+└── README.md
